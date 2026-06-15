@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Link, Route, Routes } from 'react-router-dom';
 import { ArrowRight, Mail } from 'lucide-react';
+import centerPiece from './assets/group-1.png';
 
 const projectCards = [
   {
@@ -141,8 +142,8 @@ function HomePage() {
           </div>
         </div>
 
-        <div className="hero-sigil" aria-hidden="true">
-          <Sigil />
+        <div className="hero-piece">
+          <CenterPiece />
         </div>
 
         <aside className="tag-stack" aria-label="Focus areas">
@@ -328,150 +329,11 @@ function OrnamentBand({ compact = false }) {
   );
 }
 
-function Sigil() {
+function CenterPiece() {
   return (
-    <svg viewBox="0 0 280 360" className="sigil" role="img" aria-label="Decorative monogram">
-      <defs>
-        <pattern id="sigil-checker" x="0" y="0" width="8" height="8" patternUnits="userSpaceOnUse">
-          <rect width="8" height="8" fill="#0d0d0d" />
-          <rect x="0" y="0" width="4" height="4" fill="#111009" />
-          <rect x="4" y="4" width="4" height="4" fill="#111009" />
-        </pattern>
-        <pattern id="sigil-cross" x="0" y="0" width="14" height="14" patternUnits="userSpaceOnUse">
-          <line x1="2" y1="2" x2="6" y2="6" stroke="#2e2820" strokeWidth="1.2" />
-          <line x1="6" y1="2" x2="2" y2="6" stroke="#2e2820" strokeWidth="1.2" />
-          <rect x="3.5" y="3.5" width="1" height="1" fill="#4a4038" />
-        </pattern>
-        <clipPath id="sigil-clip">
-          <ellipse cx="140" cy="180" rx="82" ry="110" />
-        </clipPath>
-      </defs>
-
-      <ellipse cx="140" cy="180" rx="130" ry="155" fill="url(#sigil-checker)" />
-      <ellipse cx="140" cy="180" rx="130" ry="155" fill="url(#sigil-cross)" opacity=".55" />
-      <ellipse cx="140" cy="180" rx="118" ry="142" fill="none" stroke="#3a342e" strokeWidth=".8" />
-      <ellipse
-        cx="140"
-        cy="180"
-        rx="124"
-        ry="148"
-        fill="none"
-        stroke="#3a342e"
-        strokeWidth=".5"
-        strokeDasharray="3 3"
-      />
-
-      <g stroke="#2e2820" strokeWidth=".7" fill="none">
-        <path d="M140 18 Q126 12 120 22 Q114 32 126 36" />
-        <path d="M140 18 Q154 12 160 22 Q166 32 154 36" />
-        <path d="M120 22 Q108 16 104 26 Q100 36 112 40" />
-        <path d="M160 22 Q172 16 176 26 Q180 36 168 40" />
-        <path d="M104 26 Q92 20 88 32 Q86 42 98 46" />
-        <path d="M176 26 Q188 20 192 32 Q194 42 182 46" />
-        <path d="M140 342 Q126 348 120 338 Q114 328 126 324" />
-        <path d="M140 342 Q154 348 160 338 Q166 328 154 324" />
-        <path d="M120 338 Q108 344 104 334 Q100 324 112 320" />
-        <path d="M160 338 Q172 344 176 334 Q180 324 168 320" />
-        <path d="M104 334 Q92 340 88 328 Q86 318 98 314" />
-        <path d="M176 334 Q188 340 192 328 Q194 318 182 314" />
-      </g>
-
-      <g fill="#2e2820">
-        <circle cx="140" cy="18" r="4" />
-        <circle cx="140" cy="342" r="4" />
-        <circle cx="18" cy="180" r="4" />
-        <circle cx="262" cy="180" r="4" />
-        <circle cx="52" cy="56" r="3" />
-        <circle cx="228" cy="56" r="3" />
-        <circle cx="52" cy="304" r="3" />
-        <circle cx="228" cy="304" r="3" />
-      </g>
-
-      <g fill="none" stroke="#1e1a14" strokeWidth=".6">
-        <circle cx="140" cy="18" r="6" />
-        <circle cx="140" cy="342" r="6" />
-        <circle cx="18" cy="180" r="6" />
-        <circle cx="262" cy="180" r="6" />
-        <circle cx="52" cy="56" r="5" />
-        <circle cx="228" cy="56" r="5" />
-        <circle cx="52" cy="304" r="5" />
-        <circle cx="228" cy="304" r="5" />
-      </g>
-
-      <ellipse cx="140" cy="180" rx="82" ry="110" fill="#0a0a08" />
-      <ellipse cx="140" cy="180" rx="82" ry="110" fill="url(#sigil-checker)" opacity=".35" />
-      <ellipse cx="140" cy="180" rx="82" ry="110" fill="none" stroke="#2a2420" strokeWidth=".8" />
-      <ellipse
-        cx="140"
-        cy="180"
-        rx="76"
-        ry="104"
-        fill="none"
-        stroke="#1a1812"
-        strokeWidth=".5"
-        strokeDasharray="2 3"
-      />
-
-      <g fill="#c8bfae" clipPath="url(#sigil-clip)">
-        <rect x="128" y="95" width="5" height="5" />
-        <rect x="133" y="95" width="5" height="5" />
-        <rect x="138" y="95" width="5" height="5" />
-        <rect x="143" y="95" width="5" height="5" />
-        <rect x="123" y="100" width="5" height="5" />
-        <rect x="128" y="100" width="5" height="5" />
-        <rect x="133" y="100" width="5" height="5" />
-        <rect x="138" y="100" width="5" height="5" />
-        <rect x="143" y="100" width="5" height="5" />
-        <rect x="148" y="99" width="5" height="5" />
-        <rect x="153" y="97" width="4" height="4" />
-        <rect x="148" y="93" width="4" height="4" />
-        <rect x="153" y="91" width="4" height="4" />
-        <rect x="118" y="103" width="5" height="5" />
-        <rect x="113" y="105" width="5" height="5" />
-        <rect x="118" y="108" width="5" height="5" />
-        <rect x="113" y="110" width="5" height="5" />
-        <rect x="123" y="105" width="5" height="5" />
-        <rect x="128" y="105" width="5" height="5" />
-        <rect x="133" y="105" width="5" height="5" />
-        <rect x="138" y="105" width="5" height="5" />
-        <rect x="143" y="105" width="5" height="5" />
-        <rect x="103" y="113" width="5" height="5" />
-        <rect x="108" y="113" width="5" height="5" />
-        <rect x="113" y="113" width="5" height="5" />
-        <rect x="118" y="113" width="5" height="5" />
-        <rect x="123" y="113" width="5" height="5" />
-        <rect x="98" y="118" width="5" height="5" />
-        <rect x="103" y="118" width="5" height="5" />
-        <rect x="108" y="118" width="5" height="5" />
-        <rect x="113" y="118" width="5" height="5" />
-        <rect x="118" y="118" width="5" height="5" />
-      </g>
-
-      <text
-        x="140"
-        y="220"
-        textAnchor="middle"
-        fill="#3a342e"
-        fontFamily="var(--monospace)"
-        fontSize="7"
-        letterSpacing="2"
-      >
-        BIANCA BLEVINS
-      </text>
-      <line x1="90" y1="223" x2="120" y2="223" stroke="#2e2820" strokeWidth=".5" />
-      <line x1="160" y1="223" x2="190" y2="223" stroke="#2e2820" strokeWidth=".5" />
-      <text
-        x="140"
-        y="238"
-        textAnchor="middle"
-        fill="#2a2420"
-        fontFamily="var(--monospace)"
-        fontSize="6"
-        letterSpacing="1.5"
-      >
-        CS @ FSU
-      </text>
-    </svg>
+    <div className="group1" aria-label="Decorative center artwork">
+      <img className="group1__art" src={centerPiece} alt="Decorative lace-framed botanical artwork" />
+    </div>
   );
 }
 

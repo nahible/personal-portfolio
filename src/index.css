@@ -278,9 +278,39 @@ select {
   color: var(--muted-strong);
 }
 
-.hero-sigil {
+.hero-piece {
   display: grid;
   place-items: center;
+  width: 100%;
+}
+
+.group1 {
+  width: min(100%, 38rem);
+}
+
+.group1__art {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.3));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hero-embed {
+  width: min(100%, 36rem);
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #111009;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.hero-embed iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
 }
 
 .sigil {
@@ -670,6 +700,15 @@ select {
 
   .hero-sigil {
     order: -1;
+  }
+
+  .hero-piece {
+    order: -1;
+  }
+
+  .group1 {
+    width: 100%;
+    max-width: 32rem;
   }
 
   .tag-stack {
