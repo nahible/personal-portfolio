@@ -1,17 +1,17 @@
 @import url('https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Syne+Mono&family=UnifrakturMaguntia&display=swap');
 
 :root {
-  --bg: #0d0d0d;
-  --bg-elevated: #111009;
-  --bg-panel: #16130f;
+  --bg: #000000;
+  --bg-elevated: #050505;
+  --bg-panel: #0a0a0a;
   --line: #2e2820;
   --line-soft: #1e1a14;
-  --text: #f0ece4;
-  --muted: #b5a898;
-  --muted-strong: #9a8f80;
-  --muted-soft: #6b6055;
-  --paper: #e8e0d0;
-  --accent: #d8cfc0;
+  --text: #faf7f1;
+  --muted: #ded7cc;
+  --muted-strong: #cdc5b8;
+  --muted-soft: #a69b8d;
+  --paper: #fff9ef;
+  --accent: #e6ddcf;
   --shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
   --monospace: 'Syne Mono', monospace;
   --display: 'UnifrakturMaguntia', cursive;
@@ -24,6 +24,7 @@
 
 html {
   scroll-behavior: smooth;
+  font-size: 18.667px;
 }
 
 body {
@@ -32,10 +33,7 @@ body {
   min-height: 100vh;
   font-family: var(--monospace);
   color: var(--text);
-  background:
-    radial-gradient(circle at top, rgba(255, 248, 235, 0.05), transparent 34%),
-    radial-gradient(circle at 20% 0%, rgba(82, 72, 58, 0.12), transparent 24%),
-    linear-gradient(180deg, #111111 0%, #0d0d0d 32%, #0b0b0b 100%);
+  background: #000000;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -116,7 +114,7 @@ select {
 }
 
 .container {
-  width: min(1180px, calc(100% - 2rem));
+  width: min(1320px, calc(100% - 1.25rem));
   margin: 0 auto;
   padding-bottom: 2rem;
 }
@@ -201,14 +199,17 @@ select {
 .hero-panel {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(220px, 280px) minmax(0, 1fr);
-  align-items: center;
-  gap: 2rem;
-  padding: 2.2rem 0 1.5rem;
-  min-height: calc(100vh - 9rem);
+  align-items: start;
+  column-gap: clamp(8rem, 13vw, 14rem);
+  row-gap: 2rem;
+  padding: calc(0.35rem + 5px) 0 1.1rem;
+  min-height: calc(68svh - 4rem);
 }
 
 .hero-copy {
   max-width: 28rem;
+  padding-right: clamp(0.25rem, 1vw, 1rem);
+  margin-left: clamp(-2rem, -1.5vw, -0.75rem);
 }
 
 .eyebrow {
@@ -282,19 +283,41 @@ select {
   display: grid;
   place-items: center;
   width: 100%;
+  padding-inline: 0;
+  justify-self: center;
 }
 
 .group1 {
-  width: min(100%, 38rem);
+  width: min(var(--knot-width, 58ch), 100%);
+  max-width: 100%;
+  height: var(--knot-height, 31lh);
+  transform: translateY(2.35rem);
 }
 
 .group1__art {
   display: block;
   width: 100%;
-  height: auto;
-  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.3));
+  height: 100%;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.22));
   user-select: none;
   -webkit-user-drag: none;
+}
+
+.group1__ascii {
+  margin: 0;
+  padding: 0;
+  color: #f7f0e2;
+  font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+  font-size: clamp(0.68rem, 1.05vw, 0.94rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: pre;
+  text-align: center;
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  text-shadow: 0 0 7px rgba(255, 236, 186, 0.12);
 }
 
 .hero-embed {
@@ -324,6 +347,9 @@ select {
   flex-direction: column;
   align-items: flex-end;
   gap: 0.6rem;
+  padding-left: clamp(4.5rem, 6vw, 7rem);
+  justify-self: end;
+  margin-right: clamp(-2.5rem, -1.75vw, -1rem);
 }
 
 .tag-pill {
@@ -695,7 +721,9 @@ select {
 
   .hero-panel {
     min-height: auto;
-    padding-top: 1.5rem;
+    padding-top: 1rem;
+    column-gap: 2rem;
+    row-gap: 1.5rem;
   }
 
   .hero-sigil {
@@ -704,17 +732,27 @@ select {
 
   .hero-piece {
     order: -1;
+    padding-inline: 0;
   }
 
   .group1 {
-    width: 100%;
-    max-width: 32rem;
+    width: min(var(--knot-width, 58ch), 100%);
+    max-width: 100%;
+    height: var(--knot-height, 31lh);
+    transform: translate(0.5rem, 2rem);
+  }
+
+  .group1__ascii {
+    font-size: clamp(0.62rem, 1.55vw, 0.86rem);
   }
 
   .tag-stack {
     flex-direction: row;
     flex-wrap: wrap;
     align-items: flex-start;
+    padding-left: 0;
+    justify-self: start;
+    margin-right: 0;
   }
 }
 

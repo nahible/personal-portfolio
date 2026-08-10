@@ -1,6 +1,6 @@
+import { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Link, Route, Routes } from 'react-router-dom';
 import { ArrowRight, Mail } from 'lucide-react';
-import centerPiece from './assets/group-1.png';
 
 const projectCards = [
   {
@@ -330,9 +330,79 @@ function OrnamentBand({ compact = false }) {
 }
 
 function CenterPiece() {
+  const [frames, setFrames] = useState([]);
+  const [frameIndex, setFrameIndex] = useState(0);
+  const [knotMetrics, setKnotMetrics] = useState({ widthCh: 62, heightLh: 33 });
+
+  useEffect(() => {
+    let isMounted = true;
+
+    const loadFrames = async () => {
+      try {
+        const response = await fetch(`${import.meta.env.BASE_URL}knot.go`);
+        const source = await response.text();
+        const knotMarker = 'var KnotFrames = []string{';
+        const knotStart = source.indexOf(knotMarker);
+        const knotSource = knotStart >= 0 ? source.slice(knotStart) : source;
+        const parsedFrames = [...knotSource.matchAll(/`([\s\S]*?)`/g)].map((match) => match[1]);
+        const nextMetrics = parsedFrames.reduce(
+          (acc, frame) => {
+            const lines = frame.split(/\r?\n/);
+            const maxLineWidth = lines.reduce((max, line) => Math.max(max, line.length), 0);
+
+            return {
+              widthCh: Math.max(acc.widthCh, maxLineWidth),
+              heightLh: Math.max(acc.heightLh, lines.length),
+            };
+          },
+          { widthCh: 0, heightLh: 0 }
+        );
+
+        if (isMounted && parsedFrames.length > 0) {
+          setFrames(parsedFrames);
+          setKnotMetrics(nextMetrics);
+          setFrameIndex(0);
+        }
+      } catch {
+        if (isMounted) {
+          setFrames([]);
+        }
+      }
+    };
+
+    loadFrames();
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduceMotion || frames.length < 2) {
+      return undefined;
+    }
+
+    const timer = window.setInterval(() => {
+      setFrameIndex((current) => (current + 1) % frames.length);
+    }, 90);
+
+    return () => window.clearInterval(timer);
+  }, [frames]);
+
   return (
-    <div className="group1" aria-label="Decorative center artwork">
-      <img className="group1__art" src={centerPiece} alt="Decorative lace-framed botanical artwork" />
+    <div
+      className="group1"
+      aria-label="Animated torus knot ASCII artwork"
+      style={{
+        '--knot-width': `${knotMetrics.widthCh}ch`,
+        '--knot-height': `${knotMetrics.heightLh}lh`,
+      }}
+    >
+      <pre className="group1__art group1__ascii" aria-hidden="true">
+        {frames[frameIndex] ?? 'Loading knot...'}
+      </pre>
     </div>
   );
 }
